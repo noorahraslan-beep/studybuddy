@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="StudyBuddy — free tools to make studying easier. Create flashcards, plan your study sessions, and stay focused.">
+<title>StudyBuddy — Study smarter</title>
+<style>
+:root{--bg:#f7f8fc;--surface:#fff;--ink:#20243a;--muted:#737991;--line:#e8eaf2;--accent:#6558e8;--accent2:#eeeaff;--good:#16845b;--shadow:0 12px 35px rgba(34,39,74,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1080px;margin:auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 28px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:36px;height:36px;border-radius:12px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:800}.pill{font-size:12px;color:var(--good);background:#e9f7f0;padding:6px 10px;border-radius:99px;font-weight:700}
+.hero{padding:32px 0 26px}.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-2px;margin:10px 0}.hero p{color:var(--muted);max-width:560px;margin:0;font-size:17px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:10px 15px;border-radius:12px;font-weight:700}.tab.active{background:var(--accent2);color:var(--accent);border-color:#d8d2ff}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:18px}.panel h2{margin:0 0 5px;font-size:22px;letter-spacing:-.5px}.sub{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.field{display:block;width:100%;border:1px solid var(--line);background:#fcfcff;border-radius:12px;padding:12px 14px;color:var(--ink);outline:none}.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6558e81a}textarea.field{min-height:100px;resize:vertical}.label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:white;font-weight:750}.btn.secondary{background:var(--accent2);color:var(--accent)}.btn.ghost{background:#f1f2f7;color:#555d75}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.card{min-height:210px;border:1px dashed #c9c4f5;border-radius:18px;background:linear-gradient(145deg,#faf9ff,#f1efff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}.card small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px}.card strong{font-size:23px;margin:14px 0;max-width:100%;overflow-wrap:anywhere}.count{color:var(--muted);font-size:13px;margin-top:10px}.timer{text-align:center;padding:22px}.time{font-size:clamp(54px,10vw,82px);font-weight:800;letter-spacing:-4px;font-variant-numeric:tabular-nums}.timer-note{color:var(--muted)}.taskrow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.taskrow:last-child{border-bottom:0}.taskrow span{flex:1;overflow-wrap:anywhere}.taskrow.done span{text-decoration:line-through;color:#9ba1b2}.taskrow button{border:0;background:#f1f2f7;border-radius:8px;padding:5px 9px;color:#666}.empty{color:var(--muted);text-align:center;padding:22px 0}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 0 10px}
+@media(max-width:720px){.wrap{padding:17px}.grid{grid-template-columns:1fr}.panel{padding:18px}.hero{padding-top:20px}header{padding-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">S</div>StudyBuddy</div><div class="pill">Free study tools</div></header>
+<section class="hero"><div class="eyebrow">A little more focus, a little less stress</div><h1>Study smarter.<br>Not harder.</h1><p>Simple tools to help you learn, stay organized, and make your study time count.</p></section>
+<nav class="tabs" aria-label="Study tools">
+<button class="tab active" data-tab="cards">Flashcards</button><button class="tab" data-tab="timer">Focus timer</button><button class="tab" data-tab="planner">Study planner</button>
+</nav>
+<section id="cards" class="panel">
+<h2>Flashcard maker</h2><p class="sub">Add a question and answer, then flip your card to test yourself.</p>
+<div class="grid">
+<div><label class="label" for="question">Question</label><input id="question" class="field" placeholder="e.g. What is photosynthesis?"><label class="label" for="answer">Answer</label><textarea id="answer" class="field" placeholder="Write a short answer..."></textarea><div class="actions"><button class="btn" id="addCard">Add flashcard</button><button class="btn ghost" id="clearCards">Clear all</button></div><p class="count" id="deckCount">No cards yet</p></div>
+<div><div class="card" id="flashcard" role="button" tabindex="0" aria-label="Flashcard. Click to flip"><small id="cardSide">Your flashcard</small><strong id="cardText">Your question will appear here.</strong><small>Tap to flip</small></div><div class="actions" style="justify-content:center"><button class="btn secondary" id="prevCard">← Previous</button><button class="btn secondary" id="flipCard">Flip</button><button class="btn secondary" id="nextCard">Next →</button></div><div class="count" style="text-align:center" id="cardPosition">0 / 0</div></div>
+</div>
+</section>
+<section id="timer" class="panel hidden">
+<h2>Focus timer</h2><p class="sub">Choose a session length and give one task your attention.</p>
+<div class="timer"><div class="time" id="clock">25:00</div><div class="timer-note" id="timerStatus">Ready when you are.</div><div class="actions" style="justify-content:center"><button class="btn" id="startTimer">Start focus</button><button class="btn secondary" id="pauseTimer">Pause</button><button class="btn ghost" id="resetTimer">Reset</button></div></div>
+<label class="label" for="minutes">Session length (minutes)</label><input id="minutes" class="field" type="number" min="1" max="120" value="25" style="max-width:180px">
+</section>
+<section id="planner" class="panel hidden">
+<h2>Study planner</h2><p class="sub">Write down what you need to do. Your list stays saved in this browser.</p>
+<div class="grid"><div><label class="label" for="task">Study task</label><input id="task" class="field" placeholder="e.g. Review biology notes"><div class="actions"><button class="btn" id="addTask">Add task</button></div></div><div><div id="taskList"><div class="empty">Your study list is empty. Add your first task!</div></div></div></div>
+</section>
+<footer>StudyBuddy · Free tools for better study habits<br>Your flashcards and tasks stay in this browser on this device.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['cards','timer','planner'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+let deck=[];let current=0;let flipped=false;
+function renderCard(){const c=deck[current];$('cardSide').textContent=c?(flipped?'ANSWER':'QUESTION'):'YOUR FLASHCARD';$('cardText').textContent=c?(flipped?c.a:c.q):'Your question will appear here.';$('deckCount').textContent=deck.length?`${deck.length} flashcard${deck.length===1?'':'s'} in your deck`:'No cards yet';$('cardPosition').textContent=deck.length?`${current+1} / ${deck.length}`:'0 / 0';}
+function flip(){if(!deck.length)return;flipped=!flipped;renderCard()}
+$('addCard').onclick=()=>{let q=$('question').value.trim(),a=$('answer').value.trim();if(!q||!a){alert('Please add both a question and an answer.');return}deck.push({q,a});current=deck.length-1;flipped=false;$('question').value='';$('answer').value='';renderCard();};
+$('clearCards').onclick=()=>{if(deck.length&&confirm('Clear all your flashcards?')){deck=[];current=0;flipped=false;renderCard()}};
+$('flashcard').onclick=flip;$('flashcard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+$('flipCard').onclick=flip;$('prevCard').onclick=()=>{if(deck.length){current=(current-1+deck.length)%deck.length;flipped=false;renderCard()}};$('nextCard').onclick=()=>{if(deck.length){current=(current+1)%deck.length;flipped=false;renderCard()}};
+let remaining=1500,interval=null;
+function showTime(){let m=Math.floor(remaining/60),s=remaining%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+$('startTimer').onclick=()=>{if(interval)return;let mins=Math.max(1,Math.min(120,Number($('minutes').value)||25));if(remaining===1500||remaining<=0)remaining=mins*60;showTime();$('timerStatus').textContent='Focus time — you’ve got this.';interval=setInterval(()=>{remaining--;showTime();if(remaining<=0){clearInterval(interval);interval=null;$('timerStatus').textContent='Session complete. Great work!';alert('Your focus session is complete!')}},1000)};
+$('pauseTimer').onclick=()=>{if(interval){clearInterval(interval);interval=null;$('timerStatus').textContent='Paused. Take your time.'}};$('resetTimer').onclick=()=>{clearInterval(interval);interval=null;remaining=Math.max(1,Math.min(120,Number($('minutes').value)||25))*60;showTime();$('timerStatus').textContent='Ready when you are.'};$('minutes').onchange=()=>{if(!interval){remaining=Math.max(1,Math.min(120,Number($('minutes').value)||25))*60;showTime()}};
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem('studybuddy_tasks')||'[]')}catch(e){}
+function renderTasks(){let root=$('taskList');root.innerHTML='';if(!tasks.length){root.innerHTML='<div class="empty">Your study list is empty. Add your first task!</div>';return}tasks.forEach((t,i)=>{let row=document.createElement('div');row.className='taskrow'+(t.done?' done':'');let check=document.createElement('input');check.type='checkbox';check.checked=t.done;check.setAttribute('aria-label','Mark task complete');check.onchange=()=>{tasks[i].done=check.checked;saveTasks()};let span=document.createElement('span');span.textContent=t.text;let del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{tasks.splice(i,1);saveTasks()};row.append(check,span,del);root.append(row)})}
+function saveTasks(){localStorage.setItem('studybuddy_tasks',JSON.stringify(tasks));renderTasks()}
+$('addTask').onclick=()=>{let v=$('task').value.trim();if(!v)return;tasks.push({text:v,done:false});$('task').value='';saveTasks()};$('task').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});renderTasks();renderCard();showTime();
+</script>
+</body>
+</html>
